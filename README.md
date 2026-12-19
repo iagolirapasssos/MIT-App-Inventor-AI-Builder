@@ -1,42 +1,4 @@
-# MIT App Inventor AI Builder (Chrome Extension MV3)
-
-A zero-dependency, Manifest V3 **Google Chrome Extension** that turns any LLM (Gemini, ChatGPT, Claude, DeepSeek, or local models) into a visual **MIT App Inventor 2** app & game generator using a clean **Prompt -> JSON -> `.aia`** pipeline.
-
-No backend server. No API keys. 100% client-side `.aia` compilation directly in the browser.
-
----
-
-## Features
-
-- **Bring Your Own AI (BYO-AI):** Generates a strict, self-contained technical prompt with the exact JSON schema and component/block rules so you can use any AI chat interface.
-- **Pure JavaScript `.aia` Compiler:** Compiles JSON into fully compliant MIT App Inventor `.aia` archives (`youngandroidproject/project.properties`, `.scm` Designer forms, `.bky` Blockly XML with `<yacodeblocks>`, and optional `assets/`).
-- **Direct Import into MIT App Inventor:** Injects the compiled `.aia` file straight into `https://ai2.appinventor.mit.edu` (Classic & Neo UI) via GWT synthetic events and `DataTransfer`, or downloads a guaranteed `.aia` file (`application/octet-stream`).
-- **3 Project Modes:**
-  1. **Native App** (`VerticalArrangement`, `HorizontalArrangement`, `Label`, `Button`, `TextBox`, `ListView`, `TinyDB`, `Notifier`, etc.)
-  2. **2D Native Game** (`Canvas`, `Ball`, `ImageSprite`, `Clock`, touch/collision/timer events)
-  3. **HTML5 WebViewer Game** (embeds single-file `assets/game.html` loaded by `WebViewer`)
-- **Built-in i18n:** English (default), Portuguese (`PT`), and Spanish (`ES`) UI switcher persisted in `chrome.storage.local`.
-
----
-
-## Installation (Unzip & Load Unpacked)
-
-1. Download or clone this repository (or download the release `.zip` archive).
-2. **Unzip the archive** into a local directory:
-   - **Windows:** Right-click the `.zip` -> **Extract All...** -> extract to a simple path (e.g., `C:\extensions\mit-ai2-ai-builder`).
-   - **macOS / Linux:** `unzip mit-ai2-ai-builder-chrome-extension.zip -d mit-ai2-ai-builder`
-   - Verify that `manifest.json` sits directly inside the folder you plan to select.
-3. Open Google Chrome and navigate to `chrome://extensions/`.
-4. Enable **Developer mode** (top-right toggle).
-5. Click **Load unpacked** and select the folder containing `manifest.json`.
-6. Open `https://ai2.appinventor.mit.edu` and click the extension icon (or the floating **AI Builder (.aia)** button) to open the Chrome Side Panel.
-
----
-
-## Repository Structure
-
-```text
-mit-ai2-ai-builder/
+MIT App Inventor AI Builder (Chrome Extension MV3)A zero-dependency, Manifest V3 Google Chrome Extension that turns any LLM (Gemini, ChatGPT, Claude, DeepSeek, or local models) into a visual MIT App Inventor 2 app & game generator using a clean Prompt -> JSON -> .aia pipeline.No backend server. No API keys. 100% client-side .aia compilation directly in the browser.FeaturesBring Your Own AI (BYO-AI): Generates a strict, self-contained technical prompt with the exact JSON schema and component/block rules so you can use any AI chat interface.Pure JavaScript .aia Compiler: Compiles JSON into fully compliant MIT App Inventor .aia archives (youngandroidproject/project.properties, .scm Designer forms, .bky Blockly XML with <yacodeblocks>, and optional assets/).Direct Import into MIT App Inventor: Injects the compiled .aia file straight into https://ai2.appinventor.mit.edu (Classic & Neo UI) via GWT synthetic events and DataTransfer, or downloads a guaranteed .aia file (application/octet-stream).3 Project Modes:Native App (VerticalArrangement, HorizontalArrangement, Label, Button, TextBox, ListView, TinyDB, Notifier, etc.)2D Native Game (Canvas, Ball, ImageSprite, Clock, touch/collision/timer events)HTML5 WebViewer Game (embeds single-file assets/game.html loaded by WebViewer)Built-in i18n: English (default), Portuguese (PT), and Spanish (ES) UI switcher persisted in chrome.storage.local.Installation (Unzip & Load Unpacked)Download or clone this repository (or download the release .zip archive).Unzip the archive into a local directory:Windows: Right-click the .zip -> Extract All... -> extract to a simple path (e.g., C:\extensions\mit-ai2-ai-builder).macOS / Linux: unzip mit-ai2-ai-builder-chrome-extension.zip -d mit-ai2-ai-builderVerify that manifest.json sits directly inside the folder you plan to select.Open Google Chrome and navigate to chrome://extensions/.Enable Developer mode (top-right toggle).Click Load unpacked and select the folder containing manifest.json.Open https://ai2.appinventor.mit.edu and click the extension icon (or the floating AI Builder (.aia) button) to open the Chrome Side Panel.Repository Structuremit-ai2-ai-builder/
 ├── manifest.json          # Chrome Manifest V3 configuration (sidePanel, scripting, downloads)
 ├── background.js          # Service worker handling Side Panel toggle & messaging
 ├── content.js             # Injected into *.appinventor.mit.edu for Direct .AIA Import & FAB
@@ -53,25 +15,7 @@ mit-ai2-ai-builder/
     ├── prompt-engine.js   # Master technical prompt generator for external AIs
     ├── templates.js       # Ready-to-test JSON templates (QuickTasksAI & CatchTheBall2D)
     └── sidepanel.js       # UI controller, clipboard, .aia download, and Direct Import trigger
-```
-
----
-
-## Architecture & `.aia` Compilation Pipeline
-
-An MIT App Inventor `.aia` archive is a standard ZIP file containing:
-
-| Path inside `.aia` | Format | Generated by |
-|---|---|---|
-| `youngandroidproject/project.properties` | Key-value metadata (`main`, `name`, `sizing=Responsive`, theme colors `&HFFRRGGBB`) | `buildProjectProperties()` in `js/ai2-compiler.js` |
-| `src/appinventor/ai_aibuilder/<App>/<Screen>.scm` | `#|\n$JSON\n{ "YaVersion": "232", "Source": "Form", "Properties": ... }\n|#` | `buildScm()` in `js/ai2-compiler.js` |
-| `src/appinventor/ai_aibuilder/<App>/<Screen>.bky` | Blockly XML (`global_declaration`, `component_event`, `component_set_get`, `component_method`, built-in blocks) + `<yacodeblocks ya-version="232" language-version="37">` | `buildBky()` in `js/ai2-compiler.js` |
-| `assets/<filename>` | Optional static assets (e.g., `game.html` for WebViewer games) | `compileToAia()` in `js/ai2-compiler.js` |
-
-### JSON Schema Overview
-
-```json
-{
+Architecture & .aia Compilation PipelineAn MIT App Inventor .aia archive is a standard ZIP file containing:Path inside .aiaFormatGenerated byyoungandroidproject/project.propertiesKey-value metadata (main, name, sizing=Responsive, theme colors &HFFRRGGBB)buildProjectProperties() in js/ai2-compiler.jssrc/appinventor/ai_aibuilder/<App>/<Screen>.scm`#\n$JSON\n{ "YaVersion": "232", "Source": "Form", "Properties": ... }\nsrc/appinventor/ai_aibuilder/<App>/<Screen>.bkyBlockly XML (global_declaration, component_event, component_set_get, component_method, built-in blocks) + <yacodeblocks ya-version="232" language-version="37">buildBky() in js/ai2-compiler.jsassets/<filename>Optional static assets (e.g., game.html for WebViewer games)compileToAia() in js/ai2-compiler.jsJSON Schema Overview{
   "appName": "CatchTheBall2D",
   "title": "Catch the Ball 2D",
   "theme": { "primary": "#1D4ED8", "primaryDark": "#1E3A8A", "accent": "#F59E0B" },
@@ -99,30 +43,4 @@ An MIT App Inventor `.aia` archive is a standard ZIP file containing:
   ],
   "assets": []
 }
-```
-
----
-
-## How to Extend & Modify
-
-1. **Add new MIT App Inventor components:**
-   - Add the component's `$Version` entry to `COMPONENT_VERSIONS` in `js/ai2-compiler.js` (and to `CONTAINER_TYPES` if it accepts child components).
-   - Document the component name in `js/prompt-engine.js` so external AIs know it is available.
-2. **Add new Blockly block types:**
-   - Extend `compileExpr()` (for value blocks) or `compileSingleAction()` (for statement blocks) in `js/ai2-compiler.js`.
-   - Document the new `op` syntax in `js/prompt-engine.js`.
-3. **Add new UI languages:**
-   - Add a new locale object (e.g., `fr`, `de`) to `TRANSLATIONS` in `js/i18n.js` and add a corresponding button in `sidepanel.html`.
-4. **Test locally:**
-   - Run `node --check js/*.js content.js background.js` to verify syntax.
-   - Reload the unpacked extension in `chrome://extensions/` and test with the built-in templates on `https://ai2.appinventor.mit.edu`.
-
----
-
-## Contributing
-
-Pull requests, new block compilers, component presets, and additional translations are welcome! Fork the repository, create a feature branch, test your generated `.aia` files directly in MIT App Inventor, and open a PR.
-
-## License
-
-MIT License — free to use, modify, and share in classrooms, workshops, and open-source projects.
+How to Extend & ModifyAdd new MIT App Inventor components:Add the component's $Version entry to COMPONENT_VERSIONS in js/ai2-compiler.js (and to CONTAINER_TYPES if it accepts child components).Document the component name in js/prompt-engine.js so external AIs know it is available.Add new Blockly block types:Extend compileExpr() (for value blocks) or compileSingleAction() (for statement blocks) in js/ai2-compiler.js.Document the new op syntax in js/prompt-engine.js.Add new UI languages:Add a new locale object (e.g., fr, de) to TRANSLATIONS in js/i18n.js and add a corresponding button in sidepanel.html.Test locally:Run node --check js/*.js content.js background.js to verify syntax.Reload the unpacked extension in chrome://extensions/ and test with the built-in templates on https://ai2.appinventor.mit.edu.ContributingPull requests, new block compilers, component presets, and additional translations are welcome! Fork the repository, create a feature branch, test your generated .aia files directly in MIT App Inventor, and open a PR.LicenseMIT License — free to use, modify, and share in classrooms, workshops, and open-source projects.
